@@ -43,8 +43,8 @@ export default function Header() {
           <Image
             src="/MICIAC_2025.png"
             alt="MCIITAIC Logo"
-            width={195}
-            height={52}
+            width={234}
+            height={62}
             className="object-contain"
           />
         </Link>
@@ -75,8 +75,8 @@ export default function Header() {
                     <Image
                       src="/MICIAC_2025.png"
                       alt="MCIITAIC Logo"
-                      width={195}
-                      height={52}
+                      width={234}
+                      height={62}
                       className="object-contain"
                     />
                   </Link>
