@@ -54,9 +54,10 @@ export default function Header() {
             <Link
               key={href}
               href={href}
-              className="font-medium text-foreground/80 transition-colors hover:text-primary"
+              className="relative font-medium text-foreground/80 transition-colors hover:text-primary group"
             >
               {label}
+              <span className="absolute bottom-0 left-0 h-0.5 w-full scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </Link>
           ))}
         </nav>
