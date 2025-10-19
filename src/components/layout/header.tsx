@@ -39,13 +39,14 @@ export default function Header() {
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
-        <Link href="#home" className="flex items-center gap-2">
+        <Link href="#home" className="flex items-center gap-2 h-full py-2">
           <Image
             src="/MICIAC_2025.png"
             alt="MCIITAIC Logo"
-            width={119}
-            height={32}
-            className="object-contain"
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="h-full w-auto object-contain"
           />
         </Link>
 
@@ -77,13 +78,14 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] bg-background">
               <div className="flex h-full flex-col p-6">
-                 <Link href="#home" className="mb-8 flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
+                 <Link href="#home" className="mb-8 flex items-center gap-2 h-16" onClick={() => setMobileMenuOpen(false)}>
                     <Image
                       src="/MICIAC_2025.png"
                       alt="MCIITAIC Logo"
-                      width={119}
-                      height={32}
-                      className="object-contain"
+                      width={0}
+                      height={0}
+                      sizes="100vw"
+                      className="h-full w-auto object-contain"
                     />
                   </Link>
                 <nav className="flex flex-col gap-6">
