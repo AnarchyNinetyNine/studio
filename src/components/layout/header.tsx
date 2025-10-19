@@ -38,7 +38,7 @@ export default function Header() {
           : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-24 items-center justify-between px-4 md:px-6">
+      <div className="container mx-auto flex h-28 items-center justify-between px-4 md:px-6">
         <Link href="#home" className="flex items-center gap-2 h-full py-2">
           <Image
             src="/MICIAC_2025.png"
@@ -78,7 +78,7 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] bg-background">
               <div className="flex h-full flex-col p-6">
-                 <Link href="#home" className="mb-8 flex items-center gap-2 h-24" onClick={() => setMobileMenuOpen(false)}>
+                 <Link href="#home" className="mb-8 flex items-center gap-2 h-28" onClick={() => setMobileMenuOpen(false)}>
                     <Image
                       src="/MICIAC_2025.png"
                       alt="MCIITAIC Logo"
