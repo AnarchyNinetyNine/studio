@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Cpu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -39,10 +40,13 @@ export default function Header() {
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="#home" className="flex items-center gap-2">
-          <Cpu className="h-8 w-8 text-primary" />
-          <span className="font-headline text-xl font-bold text-primary">
-            MCIITAIC
-          </span>
+          <Image
+            src="/MICIAC_2025.png"
+            alt="MCIITAIC Logo"
+            width={150}
+            height={40}
+            className="object-contain"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-6">
@@ -68,10 +72,13 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] bg-background">
               <div className="flex h-full flex-col p-6">
                  <Link href="#home" className="mb-8 flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
-                    <Cpu className="h-8 w-8 text-primary" />
-                    <span className="font-headline text-xl font-bold text-primary">
-                      MCIITAIC
-                    </span>
+                    <Image
+                      src="/MICIAC_2025.png"
+                      alt="MCIITAIC Logo"
+                      width={150}
+                      height={40}
+                      className="object-contain"
+                    />
                   </Link>
                 <nav className="flex flex-col gap-6">
                   {navLinks.map(({ href, label }) => (
