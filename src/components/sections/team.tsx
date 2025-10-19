@@ -12,27 +12,15 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 const teamMembers = [
   {
     id: 'team-member-1',
-    name: 'Dr. Evelyn Reed',
-    role: 'Director & AI Specialist',
-    expertise: 'Expert in machine learning and neural networks.',
+    name: 'Ibrahim OUAHBI',
+    role: 'Director & IIoT Specialist',
+    expertise: 'Expert in Industrial IoT and embedded systems.',
   },
   {
     id: 'team-member-2',
-    name: 'Samuel Chen',
-    role: 'Head of Cybersecurity',
-    expertise: 'Specializes in threat intelligence and network security.',
-  },
-  {
-    id: 'team-member-3',
-    name: 'Dr. Maria Garcia',
-    role: 'Lead IIoT Researcher',
-    expertise: 'Focused on sensor networks and industrial automation.',
-  },
-  {
-    id: 'team-member-4',
-    name: 'Ben Carter',
-    role: 'Community & Outreach',
-    expertise: 'Manages partnerships and educational programs.',
+    name: 'Khalid EL MAKKAOUI',
+    role: 'Head of AI & Cybersecurity',
+    expertise: 'Specializes in Artificial Intelligence and network security.',
   },
 ];
 
@@ -48,7 +36,7 @@ export default function TeamSection() {
             The driving force behind our innovation and success.
           </p>
         </div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2 justify-center max-w-4xl mx-auto">
           {teamMembers.map((member) => {
             const image = PlaceHolderImages.find((img) => img.id === member.id);
             return (
