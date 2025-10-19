@@ -43,8 +43,8 @@ export default function Header() {
           <Image
             src="/MICIAC_2025.png"
             alt="MCIITAIC Logo"
-            width={187}
-            height={50}
+            width={119}
+            height={32}
             className="object-contain"
           />
         </Link>
@@ -61,6 +61,11 @@ export default function Header() {
             </Link>
           ))}
         </nav>
+        
+        <div className="hidden md:flex items-center gap-2">
+          <Button variant="outline">Sign In</Button>
+          <Button>Sign Up</Button>
+        </div>
 
         <div className="md:hidden">
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -76,8 +81,8 @@ export default function Header() {
                     <Image
                       src="/MICIAC_2025.png"
                       alt="MCIITAIC Logo"
-                      width={187}
-                      height={50}
+                      width={119}
+                      height={32}
                       className="object-contain"
                     />
                   </Link>
@@ -93,6 +98,10 @@ export default function Header() {
                     </Link>
                   ))}
                 </nav>
+                <div className="mt-8 flex flex-col gap-4">
+                  <Button variant="outline">Sign In</Button>
+                  <Button>Sign Up</Button>
+                </div>
               </div>
             </SheetContent>
           </Sheet>
