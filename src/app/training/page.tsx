@@ -7,6 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { CheckCircle, Users, Calendar, BarChart, ArrowRight } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Image from 'next/image';
 
 const programs = [
   {
@@ -51,21 +53,34 @@ const programs = [
 ];
 
 export default function TrainingPage() {
+
+    const heroImage = PlaceHolderImages.find((img) => img.id === 'activity-training');
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-grow">
-        <section className="py-20 lg:py-24 bg-secondary">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center">
-              <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-primary">
-                Professional Training Programs
-              </h1>
-              <p className="mt-4 max-w-2xl mx-auto text-lg text-secondary-foreground/80">
-                Advance your career with our specialized, industry-recognized training and certification programs.
-              </p>
+        <section className="relative py-20 lg:py-32">
+            {heroImage && (
+                <Image
+                    src={heroImage.imageUrl}
+                    alt={heroImage.description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={heroImage.imageHint}
+                />
+            )}
+            <div className="absolute inset-0 bg-black/50" />
+            <div className="relative container mx-auto px-4 md:px-6">
+                <div className="text-center text-white">
+                    <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-white">
+                        Professional Training Programs
+                    </h1>
+                    <p className="mt-4 max-w-2xl mx-auto text-lg text-white/80">
+                        Advance your career with our specialized, industry-recognized training and certification programs.
+                    </p>
+                </div>
             </div>
-          </div>
         </section>
         
         <section className="py-16 lg:py-24">

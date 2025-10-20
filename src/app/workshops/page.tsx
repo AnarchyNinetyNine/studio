@@ -6,6 +6,8 @@ import Footer from '@/components/layout/footer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Calendar, MapPin, User, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const workshops = [
   {
@@ -39,21 +41,34 @@ const workshops = [
 ];
 
 export default function WorkshopsPage() {
+
+    const heroImage = PlaceHolderImages.find((img) => img.id === 'activity-workshop');
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-grow">
-        <section className="py-20 lg:py-24 bg-secondary">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center">
-              <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-primary">
-                Interactive Workshops
-              </h1>
-              <p className="mt-4 max-w-2xl mx-auto text-lg text-secondary-foreground/80">
-                Engage in hands-on learning experiences with industry experts to gain practical, real-world skills.
-              </p>
+        <section className="relative py-20 lg:py-32">
+            {heroImage && (
+                <Image
+                    src={heroImage.imageUrl}
+                    alt={heroImage.description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={heroImage.imageHint}
+                />
+            )}
+            <div className="absolute inset-0 bg-black/50" />
+            <div className="relative container mx-auto px-4 md:px-6">
+                <div className="text-center text-white">
+                    <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-white">
+                        Interactive Workshops
+                    </h1>
+                    <p className="mt-4 max-w-2xl mx-auto text-lg text-white/80">
+                        Engage in hands-on learning experiences with industry experts to gain practical, real-world skills.
+                    </p>
+                </div>
             </div>
-          </div>
         </section>
 
         <section className="py-16 lg:py-24">
