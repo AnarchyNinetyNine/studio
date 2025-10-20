@@ -51,6 +51,12 @@ const nextConfig: NextConfig = {
         hostname: 'telescoper.files.wordpress.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'th.bing.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
