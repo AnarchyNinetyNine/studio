@@ -8,23 +8,32 @@ import { Button } from '@/components/ui/button';
 import { researchPapers } from '@/lib/research-data';
 import { Book, Users, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function ResearchPapersPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-grow">
-        <section className="py-20 lg:py-24 bg-secondary">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center">
-              <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-primary">
-                Research Publications
-              </h1>
-              <p className="mt-4 max-w-2xl mx-auto text-lg text-secondary-foreground/80">
-                Explore our contributions to the fields of AI, Cybersecurity, and IoT.
-              </p>
+        <section className="relative py-20 lg:py-32">
+           <Image
+              src="https://telescoper.files.wordpress.com/2020/05/papers4400713420191417458.jpeg"
+              alt="Research papers background"
+              fill
+              className="object-cover"
+              data-ai-hint="research papers"
+            />
+            <div className="absolute inset-0 bg-black/50" />
+            <div className="relative container mx-auto px-4 md:px-6">
+                <div className="text-center text-white">
+                    <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-white">
+                        Research Publications
+                    </h1>
+                    <p className="mt-4 max-w-2xl mx-auto text-lg text-white/80">
+                        Explore our contributions to the fields of AI, Cybersecurity, and IoT.
+                    </p>
+                </div>
             </div>
-          </div>
         </section>
 
         <section className="py-16 md:py-24">
@@ -55,11 +64,11 @@ export default function ResearchPapersPage() {
                                   </CardContent>
                                </div>
                                <div className="md:col-span-3 p-6 flex flex-col items-center justify-center border-t md:border-t-0 md:border-l">
-                                    <p className='text-sm text-muted-foreground'>{paper.publication}</p>
+                                    <p className='text-sm text-muted-foreground text-center'>{paper.publication}</p>
                                     <p className='text-sm font-bold text-foreground mb-4'>{paper.date}</p>
                                     <Button asChild className='w-full'>
                                         <Link href={paper.link} target="_blank">
-                                            View Original Source <ExternalLink className="ml-2" />
+                                            View in {paper.sourceType} <ExternalLink className="ml-2" />
                                         </Link>
                                     </Button>
                                </div>

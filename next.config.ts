@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
         hostname: 'scholar.googleusercontent.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'telescoper.files.wordpress.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
