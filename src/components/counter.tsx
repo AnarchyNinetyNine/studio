@@ -24,7 +24,10 @@ const Counter = ({ target, duration = 2000, className, postfix = '' }: CounterPr
       hasBeenInView.current = true;
       let start = 0;
       const end = target;
-      if (start === end) return;
+      if (start === end) {
+        setCount(end);
+        return;
+      };
 
       let startTime: number | null = null;
       const animate = (currentTime: number) => {
@@ -46,10 +49,12 @@ const Counter = ({ target, duration = 2000, className, postfix = '' }: CounterPr
         setCount(0);
     }
   }, [inView, target, duration]);
+  
+  const formattedCount = target < 10 ? count.toString().padStart(2, '0') : count;
 
   return (
     <span ref={ref} className={className}>
-      {count}{postfix}
+      {formattedCount}{postfix}
     </span>
   );
 };
