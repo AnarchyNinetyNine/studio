@@ -57,7 +57,7 @@ export default function ActivitiesSection() {
           {activities.map((activity) => {
             const image = PlaceHolderImages.find((img) => img.id === activity.id);
             return (
-              <div key={activity.id} className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-[0_0_15px_2px_hsl(var(--ring))]">
+              <div key={activity.id} className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-[0_0_15px_2px_#9ca3af]">
                 {image && (
                    <Image
                       src={image.imageUrl}
