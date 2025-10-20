@@ -1,13 +1,11 @@
-import Image from 'next/image';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
-  CardDescription,
 } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const teamMembers = [
   {
@@ -38,11 +36,11 @@ export default function TeamSection() {
           {teamMembers.map((member) => (
             <Card
               key={member.name}
-              className="text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2"
+              className="group text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-transparent border-b-4 hover:border-accent"
             >
               <CardHeader className="items-center">
-                <Avatar className="h-24 w-24 border-4 border-accent">
-                  <AvatarFallback>
+                <Avatar className="h-24 w-24 border-4 border-muted group-hover:border-accent transition-colors duration-300">
+                  <AvatarFallback className="text-3xl bg-background group-hover:bg-accent/10 transition-colors duration-300">
                     {member.name
                       .split(' ')
                       .map((n) => n[0])
