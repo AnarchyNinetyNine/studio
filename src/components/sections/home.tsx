@@ -103,12 +103,9 @@ export default function HomeSection() {
                     key={stat.label} 
                     className={cn(
                       "group rounded-lg focus:outline-none relative",
-                       stat.label === 'Research Papers' && "animate-pulse"
+                       stat.label === 'Research Papers' && "animate-scale-pulse"
                     )}
                   >
-                    {stat.label === 'Research Papers' && (
-                        <div className="absolute -inset-1.5 bg-accent/80 rounded-lg blur opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-                    )}
                     <div className="relative">
                       {StatContent}
                     </div>
