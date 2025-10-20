@@ -47,6 +47,18 @@
       "description": "Professional headshot of a team member",
       "imageUrl": "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxidXNpbmVzcyUyMHBlcnNvbnxlbnwwfHx8fDE3NjA4NTE3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "business person"
+    },
+    {
+      "id": "mission-image",
+      "description": "A team planning a strategy on a whiteboard",
+      "imageUrl": "https://images.unsplash.com/photo-1758873268180-d95d10c86588?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHJhdGVneSUyMHBsYW5uaW5nfGVufDB8fHx8MTc2MDkwMzI2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "strategy planning"
+    },
+    {
+      "id": "vision-image",
+      "description": "Abstract futuristic technology background",
+      "imageUrl": "https://images.unsplash.com/photo-1508361727343-ca787442dcd7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmdXR1cmUlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc2MDk3NDg2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "future technology"
     }
   ]
 }

@@ -1,5 +1,7 @@
 import { CheckCircle, Eye, Goal } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function MissionSection() {
   const values = [
@@ -9,6 +11,9 @@ export default function MissionSection() {
     'Integrity',
     'Education',
   ];
+
+  const missionImage = PlaceHolderImages.find((img) => img.id === 'mission-image');
+  const visionImage = PlaceHolderImages.find((img) => img.id === 'vision-image');
 
   return (
     <section id="mission" className="py-20 lg:py-32">
@@ -22,42 +27,70 @@ export default function MissionSection() {
           </p>
         </div>
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <Card className="group transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-transparent border-t-4 hover:border-accent">
-            <CardHeader className="flex-row items-center gap-4 space-y-0">
-               <div className="bg-accent/10 p-4 rounded-full transition-colors duration-300 group-hover:bg-accent/20">
-                <Goal className="h-8 w-8 text-accent" />
+          <Card className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+            {missionImage && (
+              <Image
+                src={missionImage.imageUrl}
+                alt={missionImage.description}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                data-ai-hint={missionImage.imageHint}
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70" />
+            <div className="relative flex h-full flex-col justify-between p-6 text-white">
+              <div>
+                <CardHeader className="flex-row items-center gap-4 space-y-0 p-0">
+                  <div className="bg-white/20 p-3 rounded-full">
+                    <Goal className="h-8 w-8 text-white" />
+                  </div>
+                  <CardTitle className="font-headline text-2xl font-semibold text-white">
+                    Our Mission
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 mt-4">
+                  <p className="text-white/90 text-base md:text-lg">
+                    To be a leading multidisciplinary center that fosters research,
+                    innovation, and education in the fields of Industrial IoT, AI,
+                    and Cybersecurity. We aim to solve real-world problems, develop
+                    cutting-edge technologies, and build a skilled workforce to meet
+                    the demands of the digital era.
+                  </p>
+                </CardContent>
               </div>
-              <CardTitle className="font-headline text-2xl font-semibold text-primary">
-                Our Mission
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-foreground/80 text-base md:text-lg">
-                To be a leading multidisciplinary center that fosters research,
-                innovation, and education in the fields of Industrial IoT, AI,
-                and Cybersecurity. We aim to solve real-world problems, develop
-                cutting-edge technologies, and build a skilled workforce to meet
-                the demands of the digital era.
-              </p>
-            </CardContent>
+            </div>
           </Card>
-          <Card className="group transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-transparent border-t-4 hover:border-accent">
-            <CardHeader className="flex-row items-center gap-4 space-y-0">
-               <div className="bg-accent/10 p-4 rounded-full transition-colors duration-300 group-hover:bg-accent/20">
-                <Eye className="h-8 w-8 text-accent" />
+          <Card className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+            {visionImage && (
+              <Image
+                src={visionImage.imageUrl}
+                alt={visionImage.description}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                data-ai-hint={visionImage.imageHint}
+              />
+            )}
+             <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70" />
+            <div className="relative flex h-full flex-col justify-between p-6 text-white">
+              <div>
+                <CardHeader className="flex-row items-center gap-4 space-y-0 p-0">
+                  <div className="bg-white/20 p-3 rounded-full">
+                    <Eye className="h-8 w-8 text-white" />
+                  </div>
+                  <CardTitle className="font-headline text-2xl font-semibold text-white">
+                    Our Vision
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 mt-4">
+                  <p className="text-white/90 text-base md:text-lg">
+                    To create a secure and intelligent digital ecosystem for
+                    industries and society through collaborative research and
+                    development. We envision a future where technology enhances
+                    efficiency, security, and quality of life for all.
+                  </p>
+                </CardContent>
               </div>
-              <CardTitle className="font-headline text-2xl font-semibold text-primary">
-                Our Vision
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-foreground/80 text-base md:text-lg">
-                To create a secure and intelligent digital ecosystem for
-                industries and society through collaborative research and
-                development. We envision a future where technology enhances
-                efficiency, security, and quality of life for all.
-              </p>
-            </CardContent>
+            </div>
           </Card>
         </div>
         <div className="mt-16 text-center">
