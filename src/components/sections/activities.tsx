@@ -26,7 +26,7 @@ const activities: Activity[] = [
     description:
       'Hands-on workshops designed to provide practical skills in AI, IoT, and cybersecurity from industry experts.',
     icon: <Users className="h-8 w-8 text-white" />,
-    href: '#',
+    href: '/workshops',
   },
   {
     id: 'activity-conference',
@@ -42,7 +42,7 @@ const activities: Activity[] = [
     description:
       'Comprehensive training and certification programs to upskill professionals for the jobs of the future.',
     icon: <GraduationCap className="h-8 w-8 text-white" />,
-    href: '#',
+    href: '/training',
   },
 ];
 
