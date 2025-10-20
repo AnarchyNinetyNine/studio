@@ -6,23 +6,23 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 const values = [
     {
       name: 'Innovation',
-      icon: <Lightbulb className="h-10 w-10 text-white" />,
+      icon: <Lightbulb className="h-8 w-8 text-accent" />,
     },
     {
       name: 'Collaboration',
-      icon: <Users className="h-10 w-10 text-white" />,
+      icon: <Users className="h-8 w-8 text-accent" />,
     },
     {
       name: 'Excellence',
-      icon: <Award className="h-10 w-10 text-white" />,
+      icon: <Award className="h-8 w-8 text-accent" />,
     },
     {
       name: 'Integrity',
-      icon: <Shield className="h-10 w-10 text-white" />,
+      icon: <Shield className="h-8 w-8 text-accent" />,
     },
     {
       name: 'Education',
-      icon: <BookOpen className="h-10 w-10 text-white" />,
+      icon: <BookOpen className="h-8 w-8 text-accent" />,
     },
   ];
 
@@ -114,19 +114,16 @@ export default function MissionSection() {
           <h3 className="text-center font-headline text-2xl font-semibold text-primary">
             Our Core Values
           </h3>
-          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5 md:gap-6">
+          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5 md:gap-8">
             {values.map((value) => (
               <div
                 key={value.name}
-                className="group relative flex flex-col items-center justify-center gap-4 rounded-lg bg-gradient-to-br from-primary/80 to-accent/80 p-6 text-center text-primary-foreground shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105"
+                className="group flex flex-col items-center justify-center text-center gap-4 rounded-lg p-6 transition-all duration-300 hover:bg-card hover:shadow-lg hover:-translate-y-2"
               >
-                <div className="absolute -top-6 rounded-full bg-background p-4 shadow-md transition-transform duration-300 group-hover:-translate-y-1">
-                   {value.icon}
+                <div className="p-4 rounded-full bg-accent/10 transition-colors duration-300 group-hover:bg-accent/20">
+                    {value.icon}
                 </div>
-                <div className="absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="mt-8">
-                  <h4 className="text-lg font-bold">{value.name}</h4>
-                </div>
+                <h4 className="text-lg font-semibold text-foreground/80 group-hover:text-primary transition-colors duration-300">{value.name}</h4>
               </div>
             ))}
           </div>
