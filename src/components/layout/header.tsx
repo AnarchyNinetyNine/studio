@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, ChevronDown } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -82,7 +82,6 @@ export default function Header() {
                     className="relative font-medium text-foreground/80 transition-colors hover:text-primary group hover:bg-transparent px-0"
                   >
                     {link.label}
-                    <ChevronDown className="h-4 w-4 ml-1" />
                     <span className="absolute bottom-0 left-0 h-0.5 w-full scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100" />
                   </Button>
                 </DropdownMenuTrigger>
