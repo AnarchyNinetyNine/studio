@@ -7,25 +7,37 @@ import {
   CardDescription,
 } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Presentation, Users, GraduationCap } from 'lucide-react';
+import { ReactElement } from 'react';
 
-const activities = [
+type Activity = {
+  id: string;
+  title: string;
+  description: string;
+  icon: ReactElement;
+};
+
+const activities: Activity[] = [
   {
     id: 'activity-workshop',
     title: 'Interactive Workshops',
     description:
       'Hands-on workshops designed to provide practical skills in AI, IoT, and cybersecurity from industry experts.',
+    icon: <Users className="h-8 w-8 text-white" />,
   },
   {
     id: 'activity-conference',
     title: 'Annual Tech Conferences',
     description:
       'Bringing together global leaders and innovators to discuss the latest trends and challenges in technology.',
+    icon: <Presentation className="h-8 w-8 text-white" />,
   },
   {
     id: 'activity-training',
     title: 'Professional Training Programs',
     description:
       'Comprehensive training and certification programs to upskill professionals for the jobs of the future.',
+    icon: <GraduationCap className="h-8 w-8 text-white" />,
   },
 ];
 
@@ -45,31 +57,28 @@ export default function ActivitiesSection() {
           {activities.map((activity) => {
             const image = PlaceHolderImages.find((img) => img.id === activity.id);
             return (
-              <Card
-                key={activity.title}
-                className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2"
-              >
+              <div key={activity.id} className="group relative overflow-hidden rounded-lg shadow-lg">
                 {image && (
-                  <div className="aspect-w-16 aspect-h-9">
-                    <Image
+                   <Image
                       src={image.imageUrl}
                       alt={image.description}
                       width={600}
                       height={400}
-                      className="object-cover w-full h-full"
+                      className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-110"
                       data-ai-hint={image.imageHint}
                     />
-                  </div>
                 )}
-                <CardHeader>
-                  <CardTitle className="font-headline text-xl">
-                    {activity.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription>{activity.description}</CardDescription>
-                </CardContent>
-              </Card>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+                <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
+                  <div className="transition-transform duration-300 ease-in-out group-hover:-translate-y-4">
+                    {activity.icon}
+                    <h3 className="font-headline text-2xl font-bold mt-4">{activity.title}</h3>
+                    <p className="text-base text-white/80 mt-2 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-screen transition-all duration-300 ease-in-out">
+                      {activity.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>
