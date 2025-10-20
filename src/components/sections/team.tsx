@@ -20,6 +20,7 @@ const teamMembers = [
     name: 'Prof. Khalid EL MAKKAOUI',
     role: 'BlockChain & CyberSecurity',
     university: 'Mohamed Premier University',
+    imageUrl: 'https://scholar.googleusercontent.com/citations?view_op=view_photo&user=GDSG5OgAAAAJ&citpid=10'
   },
 ];
 

@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 'i1.rgstatic.net',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'scholar.googleusercontent.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
