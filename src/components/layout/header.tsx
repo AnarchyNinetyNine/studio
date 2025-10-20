@@ -9,12 +9,12 @@ import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#activities', label: 'Our Activities' },
-  { href: '#resources', label: 'Resources' },
-  { href: '#mission', label: 'Our Mission' },
-  { href: '#team', label: 'Our Team' },
-  { href: '#contact', label: 'Contact Us' },
+  { href: '/#home', label: 'Home' },
+  { href: '/#activities', label: 'Our Activities' },
+  { href: '/#resources', label: 'Resources' },
+  { href: '/#mission', label: 'Our Mission' },
+  { href: '/#team', label: 'Our Team' },
+  { href: '/#contact', label: 'Contact Us' },
 ];
 
 export default function Header() {
@@ -38,11 +38,11 @@ export default function Header() {
           : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-24 items-center justify-between px-4 md:px-6">
-        <Link href="#home" className="flex items-center gap-2 h-full py-2">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
+        <Link href="/#home" className="flex items-center gap-2 h-full py-2">
           <Image
             src="/MICIAC_2025.png"
-            alt="MCIITAIC Logo"
+            alt="MICIAC Logo"
             width={0}
             height={0}
             sizes="100vw"
@@ -64,8 +64,12 @@ export default function Header() {
         </nav>
         
         <div className="hidden md:flex items-center gap-2">
-          <Button variant="outline">Sign In</Button>
-          <Button>Sign Up</Button>
+          <Button asChild variant="outline">
+            <Link href="/sign-in">Sign In</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/sign-up">Sign Up</Link>
+          </Button>
         </div>
 
         <div className="md:hidden">
@@ -78,10 +82,10 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] bg-background">
               <div className="flex h-full flex-col p-6">
-                 <Link href="#home" className="mb-8 flex items-center gap-2 h-24" onClick={() => setMobileMenuOpen(false)}>
+                 <Link href="/#home" className="mb-8 flex items-center gap-2 h-20" onClick={() => setMobileMenuOpen(false)}>
                     <Image
                       src="/MICIAC_2025.png"
-                      alt="MCIITAIC Logo"
+                      alt="MICIAC Logo"
                       width={0}
                       height={0}
                       sizes="100vw"
@@ -101,8 +105,12 @@ export default function Header() {
                   ))}
                 </nav>
                 <div className="mt-8 flex flex-col gap-4">
-                  <Button variant="outline">Sign In</Button>
-                  <Button>Sign Up</Button>
+                  <Button asChild variant="outline" onClick={() => setMobileMenuOpen(false)}>
+                     <Link href="/sign-in">Sign In</Link>
+                  </Button>
+                  <Button asChild onClick={() => setMobileMenuOpen(false)}>
+                    <Link href="/sign-up">Sign Up</Link>
+                  </Button>
                 </div>
               </div>
             </SheetContent>
