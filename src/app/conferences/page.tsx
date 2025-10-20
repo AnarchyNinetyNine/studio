@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -11,8 +14,22 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { Calendar, MapPin, Mic, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
+import { useEffect, useState } from 'react';
 
-const conferences = [
+type Conference = {
+  classification: string;
+  title: string;
+  speaker: string;
+  speakerJob: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  location: string;
+  status?: 'Upcoming' | 'Ongoing' | 'Passed';
+};
+
+const initialConferences: Conference[] = [
   {
     classification: 'Flagship Event',
     title: 'Innovate AI 2025',
@@ -20,7 +37,8 @@ const conferences = [
     speakerJob: 'Chief AI Scientist @ FutureSys',
     description:
       'Join us for our flagship conference on Artificial Intelligence. Discover the latest breakthroughs in machine learning, neural networks, and quantum computing. A confluence of the brightest minds in AI.',
-    date: 'October 25-27, 2025',
+    startDate: '2025-10-25',
+    endDate: '2025-10-27',
     location: 'Tech Hub Convention Center',
   },
   {
@@ -30,7 +48,8 @@ const conferences = [
     speakerJob: 'Ethical Hacker & Security Analyst',
     description:
       'A deep dive into the world of cybersecurity. This summit covers everything from threat intelligence and ethical hacking to blockchain security and data privacy strategies in the age of AI.',
-    date: 'November 15, 2025',
+    startDate: '2025-11-15',
+    endDate: '2025-11-15',
     location: 'Virtual Event',
   },
   {
@@ -40,22 +59,89 @@ const conferences = [
     speakerJob: 'IoT & Embedded Systems Expert',
     description:
       'A hands-on workshop for developers and engineers. Learn to build and deploy scalable IoT solutions, connect smart devices, and analyze real-time data to drive industrial automation.',
-    date: 'January 20, 2026',
+    startDate: '2026-01-20',
+    endDate: '2026-01-20',
     location: 'Innovation Center Labs',
   },
-   {
+  {
     classification: 'Blockchain Forum',
     title: 'Decentralized Future 2026',
     speaker: 'Prof. Khalid EL MAKKAOUI',
     speakerJob: 'Blockchain & Distributed Ledger Researcher',
     description:
       'Explore the transformative potential of blockchain technology beyond cryptocurrencies. This forum will feature discussions on decentralized finance (DeFi), non-fungible tokens (NFTs), and supply chain management.',
-    date: 'March 12-13, 2026',
+    startDate: '2026-03-12',
+    endDate: '2026-03-13',
     location: 'Grand Hyatt Hotel',
+  },
+  {
+    classification: 'Past Conference',
+    title: 'Web Dev Summit 2024',
+    speaker: 'Alex Johnson',
+    speakerJob: 'Lead Frontend Engineer @ Vercel',
+    description: 'A look back at the groundbreaking trends in web development from 2024.',
+    startDate: '2024-05-10',
+    endDate: '2024-05-12',
+    location: 'San Francisco, CA',
   },
 ];
 
+const getEventStatus = (
+  startDate: string,
+  endDate: string
+): 'Upcoming' | 'Ongoing' | 'Passed' => {
+  const now = new Date();
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  end.setHours(23, 59, 59, 999); // Include the whole end day
+
+  if (now < start) {
+    return 'Upcoming';
+  } else if (now >= start && now <= end) {
+    return 'Ongoing';
+  } else {
+    return 'Passed';
+  }
+};
+
+const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+};
+
+const getStatusBadgeClass = (status: Conference['status']) => {
+  switch (status) {
+    case 'Upcoming':
+      return 'bg-blue-100 text-blue-800 border-blue-300';
+    case 'Ongoing':
+      return 'bg-green-100 text-green-800 border-green-300 animate-pulse';
+    case 'Passed':
+      return 'bg-gray-100 text-gray-800 border-gray-300';
+    default:
+      return '';
+  }
+};
+
 export default function ConferencesPage() {
+  const [sortedConferences, setSortedConferences] = useState<Conference[]>([]);
+
+  useEffect(() => {
+    const conferencesWithStatus = initialConferences.map((event) => ({
+      ...event,
+      status: getEventStatus(event.startDate, event.endDate),
+    }));
+
+    const sorted = conferencesWithStatus.sort(
+      (a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
+    );
+
+    setSortedConferences(sorted);
+  }, []);
+  
+  const getFullDate = (startDate: string, endDate: string) => {
+    if (startDate === endDate) return formatDate(startDate);
+    return `${formatDate(startDate)} - ${formatDate(endDate)}`;
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -76,7 +162,7 @@ export default function ConferencesPage() {
               {/* The timeline line */}
               <div className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2"></div>
 
-              {conferences.map((event, index) => (
+              {sortedConferences.map((event, index) => (
                 <div key={index} className="relative mb-12">
                    <div className="absolute left-1/2 top-8 h-6 w-6 rounded-full bg-accent border-4 border-secondary -translate-x-1/2"></div>
                   <div
@@ -89,20 +175,29 @@ export default function ConferencesPage() {
                         index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'
                       }`}
                     >
-                      <Card className="group transition-all duration-300 hover:shadow-xl hover:border-accent hover:-translate-y-1">
+                      <Card className={cn("group transition-all duration-300 hover:shadow-xl hover:border-accent hover:-translate-y-1", {'opacity-70': event.status === 'Passed'})}>
                         <CardHeader className="relative">
-                           <Badge
-                            variant="outline"
-                            className="absolute top-4 right-4 border-accent text-accent"
-                          >
-                            {event.classification}
-                          </Badge>
+                           <div className='flex justify-between items-start'>
+                              <Badge
+                                variant="outline"
+                                className="border-accent text-accent"
+                              >
+                                {event.classification}
+                              </Badge>
+                              {event.status && (
+                                <Badge
+                                  className={cn('font-bold', getStatusBadgeClass(event.status))}
+                                >
+                                  {event.status}
+                                </Badge>
+                              )}
+                           </div>
                           <CardTitle className="font-headline text-2xl mt-2 leading-snug text-primary">
                             {event.title}
                           </CardTitle>
                            <div className="flex items-center gap-4 text-sm text-muted-foreground pt-2">
                              <span className='flex items-center gap-2'>
-                                <Calendar className="h-4 w-4" /> {event.date}
+                                <Calendar className="h-4 w-4" /> {getFullDate(event.startDate, event.endDate)}
                              </span>
                              <span className='flex items-center gap-2'>
                                 <MapPin className="h-4 w-4" /> {event.location}
@@ -124,9 +219,9 @@ export default function ConferencesPage() {
                           </div>
                         </CardContent>
                         <CardContent>
-                           <Button className="w-full md:w-auto bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+                           <Button className="w-full md:w-auto bg-accent text-accent-foreground hover:bg-accent/90" asChild disabled={event.status === 'Passed'}>
                               <Link href="#">
-                                Book Now <ArrowRight className="ml-2" />
+                                {event.status === 'Passed' ? 'Event Ended' : 'Book Now'} <ArrowRight className="ml-2" />
                               </Link>
                             </Button>
                         </CardContent>
