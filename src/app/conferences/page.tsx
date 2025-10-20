@@ -124,7 +124,7 @@ export default function ConferencesPage() {
                           </div>
                         </CardContent>
                         <CardContent>
-                           <Button className="w-full md:w-auto" asChild>
+                           <Button className="w-full md:w-auto bg-accent text-accent-foreground hover:bg-accent/90" asChild>
                               <Link href="#">
                                 Book Now <ArrowRight className="ml-2" />
                               </Link>
