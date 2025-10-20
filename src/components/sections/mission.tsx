@@ -27,7 +27,7 @@ export default function MissionSection() {
           </p>
         </div>
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <Card className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+          <Card className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2 min-h-[480px]">
             {missionImage && (
               <Image
                 src={missionImage.imageUrl}
@@ -38,7 +38,7 @@ export default function MissionSection() {
               />
             )}
             <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70" />
-            <div className="relative flex h-full flex-col justify-between p-6 text-white">
+            <div className="relative flex h-full flex-col justify-end p-8 text-white">
               <div>
                 <CardHeader className="flex-row items-center gap-4 space-y-0 p-0">
                   <div className="bg-white/20 p-3 rounded-full">
@@ -60,7 +60,7 @@ export default function MissionSection() {
               </div>
             </div>
           </Card>
-          <Card className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+          <Card className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2 min-h-[480px]">
             {visionImage && (
               <Image
                 src={visionImage.imageUrl}
@@ -71,7 +71,7 @@ export default function MissionSection() {
               />
             )}
              <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70" />
-            <div className="relative flex h-full flex-col justify-between p-6 text-white">
+            <div className="relative flex h-full flex-col justify-end p-8 text-white">
               <div>
                 <CardHeader className="flex-row items-center gap-4 space-y-0 p-0">
                   <div className="bg-white/20 p-3 rounded-full">
