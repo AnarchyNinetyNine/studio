@@ -89,7 +89,7 @@ const ListItem = React.forwardRef<
         <a
           ref={ref}
           className={cn(
-            "group block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            "group block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent focus:bg-accent",
             className
           )}
           {...props}
@@ -97,8 +97,8 @@ const ListItem = React.forwardRef<
           <div className="flex items-center gap-3">
              <div className='p-2 bg-accent/10 rounded-md group-hover:bg-accent-foreground/10'>{React.cloneElement(icon, { className: 'h-6 w-6 text-accent group-hover:text-accent-foreground' })}</div>
              <div>
-                <div className="text-sm font-medium leading-none group-hover:text-accent-foreground">{title}</div>
-                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-accent-foreground/80">
+                <div className="text-sm font-medium leading-none text-foreground group-hover:text-accent-foreground">{title}</div>
+                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-accent-foreground/80 mt-1">
                   {children}
                 </p>
              </div>
