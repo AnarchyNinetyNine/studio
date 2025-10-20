@@ -69,3 +69,9 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .slanted-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+  }
+}

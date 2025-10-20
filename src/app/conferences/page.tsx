@@ -147,7 +147,7 @@ export default function ConferencesPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-grow">
-        <section className="relative py-20 lg:py-32 bg-secondary">
+        <section className="relative py-20 lg:py-32 bg-secondary slanted-bottom">
           <Image
               src="https://th.bing.com/th/id/R.273d7437f5b548ebfa8691c9325254b5?rik=UBdUt%2bpIMabc9Q&riu=http%3a%2f%2flpcazure.laspositascollege.edu%2fgv%2fpdc%2fassets%2fimages%2fconference.jpg&ehk=fjc6tVNn7zUHRaDWejyUnYnFi4aaGyjzNcB7IxH3Wus%3d&risl=&pid=ImgRaw&r=0"
               alt="Conference header"
@@ -157,7 +157,7 @@ export default function ConferencesPage() {
             />
              <div className="absolute inset-0 bg-black/50" />
           <div className="relative container mx-auto px-4 md:px-6">
-            <div className="text-center text-white mb-16">
+            <div className="text-center text-white pb-16">
               <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-white">
                 Annual Tech Conferences
               </h1>
