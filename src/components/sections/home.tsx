@@ -4,21 +4,26 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Award, Book, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Counter from '@/components/counter';
+
 
 const stats = [
   {
     icon: <Award className="h-8 w-8 text-accent" />,
-    value: '10+',
+    value: 10,
+    postfix: '+',
     label: 'Years of Innovation',
   },
   {
     icon: <Book className="h-8 w-8 text-accent" />,
-    value: '50+',
+    value: 50,
+    postfix: '+',
     label: 'Research Papers',
   },
   {
     icon: <Users className="h-8 w-8 text-accent" />,
-    value: '1000+',
+    value: 1000,
+    postfix: '+',
     label: 'Professionals Trained',
   },
 ];
@@ -75,7 +80,9 @@ export default function HomeSection() {
                 className="flex flex-col items-center justify-center text-primary-foreground"
               >
                 {stat.icon}
-                <p className="mt-2 text-3xl font-bold">{stat.value}</p>
+                <p className="mt-2 text-3xl font-bold">
+                   <Counter target={stat.value} postfix={stat.postfix} />
+                </p>
                 <p className="text-sm uppercase tracking-wider text-primary-foreground/80">
                   {stat.label}
                 </p>
