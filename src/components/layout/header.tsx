@@ -31,7 +31,9 @@ const navLinks = [
     isDropdown: true,
     items: [
       { href: '/conferences', label: 'Events' },
-      { href: '/#forum', label: 'Forum' },
+      { href: '/workshops', label: 'Workshops' },
+      { href: '/training', label: 'Professional Training' },
+      { href: '/forum', label: 'Community Forum' },
     ],
   },
   { href: '/#mission', label: 'Our Mission' },
