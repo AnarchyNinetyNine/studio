@@ -11,7 +11,6 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '/#home', label: 'Home' },
   { href: '/#activities', label: 'Our Activities' },
-  { href: '/#resources', label: 'Resources' },
   { href: '/#mission', label: 'Our Mission' },
   { href: '/#team', label: 'Our Team' },
   { href: '/#contact', label: 'Contact Us' },
@@ -39,7 +38,7 @@ export default function Header() {
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
-        <Link href="/#home" className="flex items-center gap-2 h-full py-2">
+        <Link href="/#home" className="flex items-center gap-2 h-full py-2" onClick={() => setMobileMenuOpen(false)}>
           <Image
             src="/MICIAC_2025.png"
             alt="MICIAC Logo"
