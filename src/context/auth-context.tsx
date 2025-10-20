@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 interface User {
   fullName: string;
   email: string;
+  password?: string; // Add password to user type for mock auth
 }
 
 interface AuthContextType {
@@ -37,7 +38,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   // In-memory "database"
-  const getUsers = () => {
+  const getUsers = (): User[] => {
     const users = localStorage.getItem('users_db');
     return users ? JSON.parse(users) : [];
   };
@@ -47,40 +48,53 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
   
   const signIn = (email: string, password?: string): boolean => {
-    // This is a mock implementation. In a real app, you'd validate credentials.
     const users = getUsers();
-    const foundUser = users.find((u: User) => u.email === email);
+    // In a real app, you'd also check the hashed password.
+    // For this mock, we just check email and if the password field exists.
+    const foundUser = users.find((u) => u.email === email && u.password === password);
     if (foundUser) {
-      localStorage.setItem('user', JSON.stringify(foundUser));
-      setUser(foundUser);
+      const userToStore = { fullName: foundUser.fullName, email: foundUser.email };
+      localStorage.setItem('user', JSON.stringify(userToStore));
+      setUser(userToStore);
       return true;
     }
     return false;
   };
   
   const signUp = (fullName: string, email: string, password?: string): boolean => {
-    // This is a mock implementation. In a real app, you'd save the user to a database.
     const users = getUsers();
     if (users.find((u: User) => u.email === email)) {
         return false; // User already exists
     }
 
-    const newUser: User = { fullName, email };
+    const newUser: User = { fullName, email, password };
     users.push(newUser);
     setUsers(users);
 
-    localStorage.setItem('user', JSON.stringify(newUser));
-    setUser(newUser);
+    const userToStore = { fullName: newUser.fullName, email: newUser.email };
+    localStorage.setItem('user', JSON.stringify(userToStore));
+    setUser(userToStore);
     return true;
   };
 
   const signInWithGoogle = (): boolean => {
-    const mockUser = {
-      fullName: 'Google User',
-      email: 'user@google.com',
+    // This is a mock implementation.
+    const users = getUsers();
+    const googleEmail = 'user@google.com';
+    let mockUser = users.find(u => u.email === googleEmail);
+
+    if (!mockUser) {
+       mockUser = {
+        fullName: 'Google User',
+        email: googleEmail,
+      };
+      users.push(mockUser);
+      setUsers(users);
     }
-    localStorage.setItem('user', JSON.stringify(mockUser));
-    setUser(mockUser);
+    
+    const userToStore = { fullName: mockUser.fullName, email: mockUser.email };
+    localStorage.setItem('user', JSON.stringify(userToStore));
+    setUser(userToStore);
     return true;
   }
 

@@ -26,36 +26,54 @@ export default function SignInPage() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const success = signIn(email, password);
-    if (success) {
-      toast({
-        title: 'Signed in successfully!',
-        description: 'Welcome back.',
-      });
-      router.push('/');
-    } else {
-      toast({
-        title: 'Sign in failed.',
-        description: 'Invalid email or password.',
-        variant: 'destructive',
-      });
+    try {
+      const success = signIn(email, password);
+      if (success) {
+        toast({
+          title: 'Signed in successfully!',
+          description: 'Welcome back.',
+        });
+        router.push('/');
+      } else {
+        toast({
+          title: 'Sign in failed.',
+          description: 'Invalid email or password.',
+          variant: 'destructive',
+        });
+      }
+    } catch(error) {
+       toast({
+          title: 'Sign in error.',
+          description: 'An unexpected error occurred.',
+          variant: 'destructive',
+        });
+        console.error(error);
     }
   };
 
   const handleGoogleSignIn = () => {
-    const success = signInWithGoogle();
-    if(success) {
-       toast({
-        title: 'Signed in successfully!',
-        description: 'Welcome back.',
-      });
-      router.push('/');
-    } else {
-       toast({
-        title: 'Sign in failed.',
-        description: 'Could not sign in with Google.',
-        variant: 'destructive',
-      });
+    try {
+      const success = signInWithGoogle();
+      if(success) {
+        toast({
+          title: 'Signed in successfully!',
+          description: 'Welcome back.',
+        });
+        router.push('/');
+      } else {
+        toast({
+          title: 'Sign in failed.',
+          description: 'Could not sign in with Google.',
+          variant: 'destructive',
+        });
+      }
+    } catch(error) {
+        toast({
+          title: 'Sign in error.',
+          description: 'An unexpected error occurred.',
+          variant: 'destructive',
+        });
+        console.error(error);
     }
   }
 

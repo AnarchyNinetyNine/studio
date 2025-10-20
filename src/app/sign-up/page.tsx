@@ -27,36 +27,54 @@ export default function SignUpPage() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const success = signUp(fullName, email, password);
-    if (success) {
+    try {
+      const success = signUp(fullName, email, password);
+      if (success) {
+        toast({
+          title: 'Account created!',
+          description: "You've been successfully signed up.",
+        });
+        router.push('/');
+      } else {
+        toast({
+          title: 'Sign up failed.',
+          description: 'An account with this email may already exist.',
+          variant: 'destructive',
+        });
+      }
+    } catch (error) {
       toast({
-        title: 'Account created!',
-        description: "You've been successfully signed up.",
-      });
-      router.push('/');
-    } else {
-      toast({
-        title: 'Sign up failed.',
-        description: 'An account with this email may already exist.',
+        title: 'Sign up error.',
+        description: 'An unexpected error occurred.',
         variant: 'destructive',
       });
+      console.error(error);
     }
   };
 
   const handleGoogleSignIn = () => {
-    const success = signInWithGoogle();
-     if(success) {
+    try {
+      const success = signInWithGoogle();
+      if(success) {
+        toast({
+          title: 'Signed in successfully!',
+          description: 'Welcome.',
+        });
+        router.push('/');
+      } else {
+        toast({
+          title: 'Sign in failed.',
+          description: 'Could not sign up with Google.',
+          variant: 'destructive',
+        });
+      }
+    } catch(error) {
        toast({
-        title: 'Signed in successfully!',
-        description: 'Welcome.',
-      });
-      router.push('/');
-    } else {
-       toast({
-        title: 'Sign in failed.',
-        description: 'Could not sign up with Google.',
+        title: 'Sign in error.',
+        description: 'An unexpected error occurred.',
         variant: 'destructive',
       });
+      console.error(error);
     }
   }
 
