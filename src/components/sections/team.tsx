@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   Card,
   CardContent,
@@ -13,6 +13,7 @@ const teamMembers = [
     name: 'Ibrahim OUAHBI',
     role: 'Machine Learning Professor',
     university: 'Mohamed Premier University',
+    imageUrl: 'https://sl.bing.net/b6JHNquASk0'
   },
   {
     id: 'team-member-2',
@@ -42,12 +43,16 @@ export default function TeamSection() {
             >
               <CardHeader className="items-center">
                 <Avatar className="h-24 w-24 border-4 border-muted group-hover:border-accent transition-colors duration-300">
-                  <AvatarFallback className="text-3xl bg-background group-hover:bg-accent/10 transition-colors duration-300">
-                    {member.name
-                      .split(' ')
-                      .map((n) => n[0])
-                      .join('')}
-                  </AvatarFallback>
+                  {member.imageUrl ? (
+                    <AvatarImage src={member.imageUrl} alt={member.name} />
+                  ) : (
+                    <AvatarFallback className="text-3xl bg-background group-hover:bg-accent/10 transition-colors duration-300">
+                      {member.name
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')}
+                    </AvatarFallback>
+                  )}
                 </Avatar>
               </CardHeader>
               <CardContent>
