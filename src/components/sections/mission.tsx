@@ -110,10 +110,13 @@ export default function MissionSection() {
             </div>
           </Card>
         </div>
-        <div className="mt-24">
-          <h3 className="text-center font-headline text-2xl font-semibold text-primary">
+        <div className="mt-24 text-center">
+          <h3 className="font-headline text-2xl font-semibold text-primary">
             Our Core Values
           </h3>
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in-up">
+            The principles that drive our commitment to excellence and innovation.
+          </p>
           <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5 md:gap-8">
             {values.map((value) => (
               <div
