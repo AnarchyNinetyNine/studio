@@ -12,39 +12,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { MessageSquare, Eye, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-
-const forumPosts = [
-  {
-    title: 'The Future of AI in Cybersecurity: Predictions for 2025',
-    author: 'Prof. Khalid EL MAKKAOUI',
-    authorImage: 'https://scholar.googleusercontent.com/citations?view_op=view_photo&user=GDSG5OgAAAAJ&citpid=10',
-    category: 'Cybersecurity',
-    replies: 12,
-    views: 1.2,
-    date: '3 days ago',
-  },
-  {
-    title: 'Getting Started with Machine Learning: A Beginner\'s Guide',
-    author: 'Prof. Ibrahim OUAHBI',
-    authorImage: 'https://i1.rgstatic.net/ii/profile.image/278473298989057-1443404616076_Q512/Ibrahim-Ouahbi.jpg',
-    category: 'Machine Learning',
-    replies: 8,
-    views: 2.5,
-    date: '5 days ago',
-  },
-  {
-    title: 'Blockchain Beyond Cryptocurrency: Real-World Applications',
-    author: 'Jane Doe',
-    authorImage: 'https://picsum.photos/seed/janedoe/40/40',
-    category: 'Blockchain',
-    replies: 23,
-    views: 4.8,
-    date: '1 week ago',
-  },
-];
-
+import { forumPosts } from '@/lib/forum-data';
 
 function ForumSection() {
+  const latestPosts = forumPosts.slice(0, 3);
   return (
     <section id="forum" className="py-20 lg:py-32 bg-secondary">
       <div className="container mx-auto px-4 md:px-6">
@@ -58,10 +29,10 @@ function ForumSection() {
         </div>
         <div className="relative mt-12">
            <div className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2"></div>
-           {forumPosts.map((post, index) => (
-             <div key={post.title} className="relative mb-8">
+           {latestPosts.map((post, index) => (
+             <div key={post.slug} className="relative mb-8">
                <div className={`relative flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
-                 <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
+                 <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'}`}>
                     <Card className="group transition-all duration-300 hover:shadow-xl hover:border-accent">
                       <CardHeader>
                         <div className="flex justify-between items-center">
@@ -69,7 +40,7 @@ function ForumSection() {
                             <span className="text-xs text-muted-foreground">{post.date}</span>
                         </div>
                         <CardTitle className="font-headline text-xl mt-2 leading-snug">
-                          <Link href="#" className="hover:text-primary transition-colors stretched-link">
+                          <Link href={`/forum/${post.slug}`} className="hover:text-primary transition-colors stretched-link">
                             {post.title}
                           </Link>
                         </CardTitle>
@@ -86,7 +57,7 @@ function ForumSection() {
                        <CardContent className="flex justify-start text-sm text-muted-foreground pt-4 border-t">
                         <div className="flex items-center gap-4">
                             <span className="flex items-center gap-1.5">
-                              <MessageSquare className="h-4 w-4" /> {post.replies}
+                              <MessageSquare className="h-4 w-4" /> {post.replies.length}
                             </span>
                             <span className="flex items-center gap-1.5">
                               <Eye className="h-4 w-4" /> {post.views}k
