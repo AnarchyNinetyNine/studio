@@ -30,7 +30,7 @@ const navLinks = [
     label: 'Our Activities',
     isDropdown: true,
     items: [
-      { href: '/#activities', label: 'Events' },
+      { href: '/conferences', label: 'Events' },
       { href: '/#forum', label: 'Forum' },
     ],
   },
