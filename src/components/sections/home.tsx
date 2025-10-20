@@ -10,19 +10,19 @@ import Counter from '@/components/counter';
 const stats = [
   {
     icon: <Award className="h-8 w-8 text-accent" />,
-    value: 10,
+    value: 1,
     postfix: '+',
-    label: 'Years of Innovation',
+    label: 'Year of Innovation',
   },
   {
     icon: <Book className="h-8 w-8 text-accent" />,
-    value: 50,
+    value: 5,
     postfix: '+',
     label: 'Research Papers',
   },
   {
     icon: <Users className="h-8 w-8 text-accent" />,
-    value: 1000,
+    value: 150,
     postfix: '+',
     label: 'Professionals Trained',
   },
