@@ -78,12 +78,12 @@ export default function HomeSection() {
         <div className="container mx-auto">
           <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-3 rounded-lg bg-black/20 backdrop-blur-md p-6">
             {stats.map((stat) => {
+              const isClickable = !!stat.href;
               const StatContent = (
                  <div
-                  key={stat.label}
                   className={cn(
                     "flex flex-col items-center justify-center text-primary-foreground",
-                    stat.href && "transition-transform duration-300 group-hover:scale-105"
+                    isClickable && "transition-transform duration-300 group-hover:scale-105"
                     )}
                 >
                   {stat.icon}
@@ -96,15 +96,27 @@ export default function HomeSection() {
                 </div>
               );
 
-              if (stat.href) {
+              if (isClickable) {
                 return (
-                  <Link href={stat.href} key={stat.label} className="group rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
-                    {StatContent}
+                  <Link 
+                    href={stat.href!} 
+                    key={stat.label} 
+                    className={cn(
+                      "group rounded-lg focus:outline-none relative",
+                       stat.label === 'Research Papers' && "animate-pulse"
+                    )}
+                  >
+                    {stat.label === 'Research Papers' && (
+                        <div className="absolute -inset-1.5 bg-accent/80 rounded-lg blur opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    )}
+                    <div className="relative">
+                      {StatContent}
+                    </div>
                   </Link>
                 )
               }
               
-              return StatContent;
+              return <div key={stat.label}>{StatContent}</div>;
             })}
           </div>
         </div>
