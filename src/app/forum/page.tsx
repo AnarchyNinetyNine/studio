@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { MessageSquare, Eye } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
@@ -43,9 +44,9 @@ export default function ForumPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-grow">
-        <section className="py-20 lg:py-24 bg-secondary">
+        <section className="py-20 lg:py-24 bg-secondary slanted-bottom">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center">
+            <div className="text-center pb-16">
               <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-primary">
                 Community Forum
               </h1>

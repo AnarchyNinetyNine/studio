@@ -48,7 +48,7 @@ export default function WorkshopsPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-grow">
-        <section className="relative py-20 lg:py-32">
+        <section className="relative py-20 lg:py-32 slanted-bottom">
             {heroImage && (
                 <Image
                     src={heroImage.imageUrl}
@@ -60,7 +60,7 @@ export default function WorkshopsPage() {
             )}
             <div className="absolute inset-0 bg-black/50" />
             <div className="relative container mx-auto px-4 md:px-6">
-                <div className="text-center text-white">
+                <div className="text-center text-white pb-16">
                     <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-white">
                         Interactive Workshops
                     </h1>
@@ -71,7 +71,7 @@ export default function WorkshopsPage() {
             </div>
         </section>
 
-        <section className="py-16 lg:py-24">
+        <section className="py-16 lg:py-24 bg-secondary">
             <div className="container mx-auto px-4 md:px-6">
                 <div className="grid gap-8 md:grid-cols-2">
                     {workshops.map((workshop, index) => (
