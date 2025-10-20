@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, User, BookOpen, GraduationCap, MicVocal, Users2 } from 'lucide-react';
+import { Menu, BookText, GraduationCap, MicVocal, Users2, BookOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -39,25 +39,25 @@ const activityComponents: { title: string; href: string; description: string, ic
     title: "Events",
     href: "/conferences",
     description: "Discover the latest breakthroughs at our flagship tech conferences.",
-    icon: <MicVocal className="h-6 w-6 text-accent" />
+    icon: <MicVocal className="h-6 w-6" />
   },
   {
     title: "Workshops",
     href: "/workshops",
     description: "Gain practical skills with our hands-on, expert-led workshops.",
-    icon: <Users2 className="h-6 w-6 text-accent" />
+    icon: <Users2 className="h-6 w-6" />
   },
   {
     title: "Professional Training",
     href: "/training",
     description: "Advance your career with our specialized certification programs.",
-    icon: <GraduationCap className="h-6 w-6 text-accent" />
+    icon: <GraduationCap className="h-6 w-6" />
   },
   {
     title: "Community Forum",
     href: "/forum",
     description: "Join discussions, ask questions, and share your expertise.",
-    icon: <BookOpen className="h-6 w-6 text-accent" />
+    icon: <BookOpen className="h-6 w-6" />
   },
 ]
 
@@ -74,6 +74,7 @@ const navLinks = [
       { href: '/forum', label: 'Community Forum' },
     ],
   },
+  { href: '/research-papers', label: 'Our Research' },
   { href: '/#mission', label: 'Our Mission' },
   { href: '/#team', label: 'Our Team' },
   { href: '/#contact', label: 'Contact Us' },
@@ -95,10 +96,10 @@ const ListItem = React.forwardRef<
           {...props}
         >
           <div className="flex items-center gap-3">
-             <div className='p-2 bg-accent/10 rounded-md group-hover:bg-accent-foreground/10'>{React.cloneElement(icon, { className: 'h-6 w-6 text-accent group-hover:text-accent-foreground' })}</div>
+             <div className='p-2 bg-accent/10 rounded-md group-hover:bg-background/10'>{React.cloneElement(icon, { className: 'h-6 w-6 text-accent group-hover:text-white' })}</div>
              <div>
-                <div className="text-sm font-medium leading-none text-foreground group-hover:text-accent-foreground">{title}</div>
-                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-accent-foreground/80 mt-1">
+                <div className="text-sm font-medium leading-none text-foreground group-hover:text-white">{title}</div>
+                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-white/80 mt-1">
                   {children}
                 </p>
              </div>
@@ -173,6 +174,11 @@ export default function Header() {
                     ))}
                   </ul>
                 </NavigationMenuContent>
+              </NavigationMenuItem>
+               <NavigationMenuItem>
+                  <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                    <Link href="/research-papers">Our Research</Link>
+                  </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
                   <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
