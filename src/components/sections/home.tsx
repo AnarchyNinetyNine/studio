@@ -10,7 +10,7 @@ import Counter from '@/components/counter';
 const stats = [
   {
     icon: <Award className="h-8 w-8 text-accent" />,
-    value: 1,
+    value: 2,
     postfix: '+',
     label: 'Year of Innovation',
     href: null,
