@@ -59,7 +59,7 @@ export default function ResearchPapersPage() {
                                     <p className='text-sm font-bold text-foreground mb-4'>{paper.date}</p>
                                     <Button asChild className='w-full'>
                                         <Link href={paper.link} target="_blank">
-                                            View on ResearchGate <ExternalLink className="ml-2" />
+                                            View Original Source <ExternalLink className="ml-2" />
                                         </Link>
                                     </Button>
                                </div>

@@ -33,4 +33,20 @@ export const researchPapers: ResearchPaper[] = [
     date: 'March 2022',
     link: 'https://www.researchgate.net/publication/359288766_An_Effective_Intrusion_Detection_System_for_IoT_Environment_Based_on_Feature_Engineering_and_Ensemble_Learning_Methods',
   },
+    {
+    title: 'Blockchain for IoT Security: A Comprehensive Survey',
+    authors: 'Ibrahim Ouahbi, Khalid EL MAKKAOUI, et al.',
+    summary: 'A comprehensive survey on the integration of blockchain technology for enhancing IoT security. It covers various consensus mechanisms, smart contract applications for access control, and data integrity solutions. It also discusses the challenges and future directions for research in this domain.',
+    publication: 'Journal of Network and Computer Applications',
+    date: 'September 2023',
+    link: 'https://www.researchgate.net/profile/Ibrahim-Ouahbi',
+  },
+  {
+    title: 'Federated Learning for Privacy-Preserving Intrusion Detection in Smart Grids',
+    authors: 'Jalal Laassiri, Ibrahim Ouahbi',
+    summary: 'This research explores the application of Federated Learning (FL) to train intrusion detection models for smart grids without compromising consumer privacy. The proposed model allows multiple organizations to collaboratively build a robust detection model without sharing their raw data, addressing critical privacy concerns.',
+    publication: 'IEEE Transactions on Smart Grid',
+    date: 'June 2023',
+    link: 'https://www.researchgate.net/profile/Jalal-Laassiri',
+  }
 ];
