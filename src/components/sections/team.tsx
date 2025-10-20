@@ -11,12 +11,14 @@ const teamMembers = [
   {
     id: 'team-member-1',
     name: 'Ibrahim OUAHBI',
-    role: 'Professor',
+    role: 'Machine Learning Professor',
+    university: 'Mohamed Premier University',
   },
   {
     id: 'team-member-2',
     name: 'Khalid EL MAKKAOUI',
-    role: 'Professor',
+    role: 'Blockchain Professor',
+    university: 'Mohamed Premier University',
   },
 ];
 
@@ -54,6 +56,9 @@ export default function TeamSection() {
                 </CardTitle>
                 <CardDescription className="text-accent font-semibold mt-1">
                   {member.role}
+                </CardDescription>
+                <CardDescription className="text-muted-foreground mt-1">
+                  {member.university}
                 </CardDescription>
               </CardContent>
             </Card>
