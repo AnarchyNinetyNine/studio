@@ -64,9 +64,31 @@
   }
   html {
     @apply scroll-smooth;
+    scrollbar-color: hsl(var(--accent)) transparent;
+    scrollbar-width: thin;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--accent) / 0.5);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--accent));
   }
 }
 
