@@ -15,6 +15,7 @@ interface AuthContextType {
   signUp: (fullName: string, email: string, password?: string) => boolean;
   signOut: () => void;
   signInWithGoogle: () => boolean;
+  forgotPassword: (email: string) => boolean;
 }
 
 export const AuthContext = createContext<AuthContextType>({
@@ -23,6 +24,7 @@ export const AuthContext = createContext<AuthContextType>({
   signUp: () => false,
   signOut: () => {},
   signInWithGoogle: () => false,
+  forgotPassword: () => false,
 });
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -49,8 +51,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   
   const signIn = (email: string, password?: string): boolean => {
     const users = getUsers();
-    // In a real app, you'd also check the hashed password.
-    // For this mock, we just check email and if the password field exists.
     const foundUser = users.find((u) => u.email === email && u.password === password);
     if (foundUser) {
       const userToStore = { fullName: foundUser.fullName, email: foundUser.email };
@@ -96,7 +96,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem('user', JSON.stringify(userToStore));
     setUser(userToStore);
     return true;
-  }
+  };
+
+  const forgotPassword = (email: string): boolean => {
+    const users = getUsers();
+    const foundUser = users.find((u) => u.email === email);
+    if (foundUser) {
+      // In a real app, you'd trigger an email. Here we just log it.
+      console.log(`Password reset requested for ${email}. In a real app, an email would be sent.`);
+      return true;
+    }
+    // Return true even if user not found to prevent email enumeration
+    console.log(`Password reset requested for non-existent user ${email}.`);
+    return true; 
+  };
+
 
   const signOut = () => {
     localStorage.removeItem('user');
@@ -105,7 +119,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signUp, signOut, signInWithGoogle }}>
+    <AuthContext.Provider value={{ user, signIn, signUp, signOut, signInWithGoogle, forgotPassword }}>
       {children}
     </AuthContext.Provider>
   );
