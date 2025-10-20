@@ -7,7 +7,7 @@ import TeamSection from '@/components/sections/team';
 import ContactSection from '@/components/sections/contact';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { MessageSquare, Eye, ArrowRight } from 'lucide-react';
@@ -35,6 +35,7 @@ const forumPosts = [
   {
     title: 'Blockchain Beyond Cryptocurrency: Real-World Applications',
     author: 'Jane Doe',
+    authorImage: 'https://picsum.photos/seed/janedoe/40/40',
     category: 'Blockchain',
     replies: 23,
     views: 4.8,
@@ -55,43 +56,49 @@ function ForumSection() {
             Connect with peers, share your knowledge, and explore the latest trends in technology.
           </p>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {forumPosts.map((post) => (
-            <Card key={post.title} className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-              <CardHeader>
-                <Badge variant="secondary" className="w-fit">{post.category}</Badge>
-                <CardTitle className="font-headline text-xl mt-2 leading-snug">
-                  <Link href="#" className="hover:text-primary transition-colors">
-                    {post.title}
-                  </Link>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                  <Avatar className="h-8 w-8">
-                    {post.authorImage && <AvatarImage src={post.authorImage} alt={post.author} />}
-                    <AvatarFallback>{post.author.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                  </Avatar>
-                  <span>{post.author}</span>
-                  <span className="text-xs">•</span>
-                  <span>{post.date}</span>
-                </div>
-              </CardContent>
-              <CardFooter className="flex justify-between text-sm text-muted-foreground border-t pt-4">
-                <div className="flex items-center gap-4">
-                    <span className="flex items-center gap-1.5">
-                      <MessageSquare className="h-4 w-4" /> {post.replies}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Eye className="h-4 w-4" /> {post.views}k
-                    </span>
-                </div>
-                <Link href="#" className="flex items-center gap-1 text-primary hover:underline">
-                  Read More <ArrowRight className="h-4 w-4" />
-                </Link>
-              </CardFooter>
-            </Card>
-          ))}
+        <div className="relative mt-12">
+           <div className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2"></div>
+           {forumPosts.map((post, index) => (
+             <div key={post.title} className="relative mb-8">
+               <div className={`relative flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
+                 <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
+                    <Card className="group transition-all duration-300 hover:shadow-xl hover:border-accent">
+                      <CardHeader>
+                        <div className="flex justify-between items-center">
+                            <Badge variant="outline" className="border-accent text-accent">{post.category}</Badge>
+                            <span className="text-xs text-muted-foreground">{post.date}</span>
+                        </div>
+                        <CardTitle className="font-headline text-xl mt-2 leading-snug">
+                          <Link href="#" className="hover:text-primary transition-colors stretched-link">
+                            {post.title}
+                          </Link>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                         <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                          <Avatar className="h-8 w-8">
+                            {post.authorImage && <AvatarImage src={post.authorImage} alt={post.author} />}
+                            <AvatarFallback>{post.author.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                          </Avatar>
+                          <span>{post.author}</span>
+                        </div>
+                      </CardContent>
+                       <CardContent className="flex justify-start text-sm text-muted-foreground pt-4 border-t">
+                        <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1.5">
+                              <MessageSquare className="h-4 w-4" /> {post.replies}
+                            </span>
+                            <span className="flex items-center gap-1.5">
+                              <Eye className="h-4 w-4" /> {post.views}k
+                            </span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                 </div>
+               </div>
+               <div className="absolute left-1/2 top-1/2 h-4 w-4 rounded-full bg-accent border-4 border-secondary -translate-x-1/2 -translate-y-1/2"></div>
+             </div>
+           ))}
         </div>
          <div className="mt-12 text-center">
           <Button asChild size="lg">
