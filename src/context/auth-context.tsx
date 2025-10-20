@@ -77,7 +77,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signInAdmin = (username: string, password?: string): boolean => {
     // Hardcoded admin credentials for mock purposes
-    if (username === 'Admin' && password === 'admin') {
+    if (username.toLowerCase() === 'admin' && password === 'admin') {
         const adminToStore = { username: 'Admin' };
         localStorage.setItem('adminUser', JSON.stringify(adminToStore));
         setAdminUser(adminToStore);
