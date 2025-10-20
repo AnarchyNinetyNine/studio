@@ -10,15 +10,15 @@ import {
 const teamMembers = [
   {
     id: 'team-member-1',
-    name: 'Ibrahim OUAHBI',
-    role: 'Machine Learning Professor',
+    name: 'Prof. Ibrahim OUAHBI',
+    role: 'Machine Learning',
     university: 'Mohamed Premier University',
     imageUrl: 'https://i1.rgstatic.net/ii/profile.image/278473298989057-1443404616076_Q512/Ibrahim-Ouahbi.jpg'
   },
   {
     id: 'team-member-2',
-    name: 'Khalid EL MAKKAOUI',
-    role: 'Blockchain Professor',
+    name: 'Prof. Khalid EL MAKKAOUI',
+    role: 'Blockchain',
     university: 'Mohamed Premier University',
   },
 ];
