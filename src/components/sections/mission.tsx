@@ -1,16 +1,33 @@
-import { CheckCircle, Eye, Goal } from 'lucide-react';
+import { CheckCircle, Eye, Goal, Lightbulb, Users, Award, Shield, BookOpen } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-export default function MissionSection() {
-  const values = [
-    'Innovation',
-    'Collaboration',
-    'Excellence',
-    'Integrity',
-    'Education',
+const values = [
+    {
+      name: 'Innovation',
+      icon: <Lightbulb className="h-10 w-10 text-white" />,
+    },
+    {
+      name: 'Collaboration',
+      icon: <Users className="h-10 w-10 text-white" />,
+    },
+    {
+      name: 'Excellence',
+      icon: <Award className="h-10 w-10 text-white" />,
+    },
+    {
+      name: 'Integrity',
+      icon: <Shield className="h-10 w-10 text-white" />,
+    },
+    {
+      name: 'Education',
+      icon: <BookOpen className="h-10 w-10 text-white" />,
+    },
   ];
+
+
+export default function MissionSection() {
 
   const missionImage = PlaceHolderImages.find((img) => img.id === 'mission-image');
   const visionImage = PlaceHolderImages.find((img) => img.id === 'vision-image');
@@ -93,18 +110,23 @@ export default function MissionSection() {
             </div>
           </Card>
         </div>
-        <div className="mt-16 text-center">
-          <h3 className="font-headline text-2xl font-semibold text-primary">
+        <div className="mt-24">
+          <h3 className="text-center font-headline text-2xl font-semibold text-primary">
             Our Core Values
           </h3>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5 md:gap-6">
             {values.map((value) => (
               <div
-                key={value}
-                className="flex items-center gap-3 bg-secondary px-4 py-2 rounded-full transition-all duration-300 hover:bg-accent/20 hover:shadow-md"
+                key={value.name}
+                className="group relative flex flex-col items-center justify-center gap-4 rounded-lg bg-gradient-to-br from-primary/80 to-accent/80 p-6 text-center text-primary-foreground shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105"
               >
-                <CheckCircle className="h-5 w-5 text-accent" />
-                <span className="font-medium">{value}</span>
+                <div className="absolute -top-6 rounded-full bg-background p-4 shadow-md transition-transform duration-300 group-hover:-translate-y-1">
+                   {value.icon}
+                </div>
+                <div className="absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="mt-8">
+                  <h4 className="text-lg font-bold">{value.name}</h4>
+                </div>
               </div>
             ))}
           </div>
@@ -112,3 +134,4 @@ export default function MissionSection() {
       </div>
     </section>
   );
+}
