@@ -43,7 +43,7 @@ export default function HomeSection() {
       <div className="absolute inset-0 bg-primary/70" />
       <div className="relative z-10 container mx-auto flex flex-col items-center text-center text-primary-foreground px-4">
         <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-          MCIITAIC
+          MICIAC
         </h1>
         <p className="mt-4 max-w-2xl text-lg sm:text-xl md:text-2xl font-body">
           Multidisciplinary Centre for IIoT, AI and Cybersecurity

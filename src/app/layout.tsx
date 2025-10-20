@@ -5,9 +5,9 @@ import BackToTop from '@/components/back-to-top';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'MCIITAIC',
+  title: 'MICIAC',
   description:
-    'MCIITAIC - Multidisciplinary Centre for IIoT, AI and Cybersecurity',
+    'MICIAC - Multidisciplinary Centre for IIoT, AI and Cybersecurity',
 };
 
 export default function RootLayout({
