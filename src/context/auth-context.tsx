@@ -1,3 +1,4 @@
+
 'use client';
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
@@ -9,37 +10,50 @@ interface User {
   password?: string; // Add password to user type for mock auth
 }
 
+interface AdminUser {
+    username: string;
+}
+
 interface AuthContextType {
   user: User | null;
+  adminUser: AdminUser | null;
   signIn: (email: string, password?: string) => boolean;
   signUp: (fullName: string, email: string, password?: string) => boolean;
   signOut: () => void;
   signInWithGoogle: () => boolean;
   forgotPassword: (email: string) => boolean;
+  signInAdmin: (username: string, password?: string) => boolean;
+  signOutAdmin: () => void;
 }
 
 export const AuthContext = createContext<AuthContextType>({
   user: null,
+  adminUser: null,
   signIn: () => false,
   signUp: () => false,
   signOut: () => {},
   signInWithGoogle: () => false,
   forgotPassword: () => false,
+  signInAdmin: () => false,
+  signOutAdmin: () => {},
 });
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
   const router = useRouter();
 
   useEffect(() => {
-    // Check if user is in localStorage on initial load
     const storedUser = localStorage.getItem('user');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
     }
+    const storedAdminUser = localStorage.getItem('adminUser');
+    if (storedAdminUser) {
+        setAdminUser(JSON.parse(storedAdminUser));
+    }
   }, []);
 
-  // In-memory "database"
   const getUsers = (): User[] => {
     const users = localStorage.getItem('users_db');
     return users ? JSON.parse(users) : [];
@@ -60,6 +74,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
     return false;
   };
+
+  const signInAdmin = (username: string, password?: string): boolean => {
+    // Hardcoded admin credentials for mock purposes
+    if (username === 'Admin' && password === 'admin') {
+        const adminToStore = { username: 'Admin' };
+        localStorage.setItem('adminUser', JSON.stringify(adminToStore));
+        setAdminUser(adminToStore);
+        return true;
+    }
+    return false;
+  }
   
   const signUp = (fullName: string, email: string, password?: string): boolean => {
     const users = getUsers();
@@ -78,7 +103,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const signInWithGoogle = (): boolean => {
-    // This is a mock implementation.
     const users = getUsers();
     const googleEmail = 'user@google.com';
     let mockUser = users.find(u => u.email === googleEmail);
@@ -102,11 +126,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const users = getUsers();
     const foundUser = users.find((u) => u.email === email);
     if (foundUser) {
-      // In a real app, you'd trigger an email. Here we just log it.
       console.log(`Password reset requested for ${email}. In a real app, an email would be sent.`);
       return true;
     }
-    // Return true even if user not found to prevent email enumeration
     console.log(`Password reset requested for non-existent user ${email}.`);
     return true; 
   };
@@ -115,11 +137,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signOut = () => {
     localStorage.removeItem('user');
     setUser(null);
+    if(adminUser) signOutAdmin();
     router.push('/');
   };
 
+  const signOutAdmin = () => {
+    localStorage.removeItem('adminUser');
+    setAdminUser(null);
+    router.push('/admin-portal');
+  }
+
   return (
-    <AuthContext.Provider value={{ user, signIn, signUp, signOut, signInWithGoogle, forgotPassword }}>
+    <AuthContext.Provider value={{ user, adminUser, signIn, signUp, signOut, signInWithGoogle, forgotPassword, signInAdmin, signOutAdmin }}>
       {children}
     </AuthContext.Provider>
   );
