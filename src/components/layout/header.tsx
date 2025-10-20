@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, User } from 'lucide-react';
+import { Menu, User, BookOpen, GraduationCap, MicVocal, Users2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -21,8 +21,45 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu"
 import { AuthContext } from '@/context/auth-context';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+
+const activityComponents: { title: string; href: string; description: string, icon: React.ReactElement }[] = [
+  {
+    title: "Events",
+    href: "/conferences",
+    description: "Discover the latest breakthroughs at our flagship tech conferences.",
+    icon: <MicVocal className="h-6 w-6 text-accent" />
+  },
+  {
+    title: "Workshops",
+    href: "/workshops",
+    description: "Gain practical skills with our hands-on, expert-led workshops.",
+    icon: <Users2 className="h-6 w-6 text-accent" />
+  },
+  {
+    title: "Professional Training",
+    href: "/training",
+    description: "Advance your career with our specialized certification programs.",
+    icon: <GraduationCap className="h-6 w-6 text-accent" />
+  },
+  {
+    title: "Community Forum",
+    href: "/forum",
+    description: "Join discussions, ask questions, and share your expertise.",
+    icon: <BookOpen className="h-6 w-6 text-accent" />
+  },
+]
+
 
 const navLinks = [
   { href: '/#home', label: 'Home' },
@@ -40,6 +77,38 @@ const navLinks = [
   { href: '/#team', label: 'Our Team' },
   { href: '/#contact', label: 'Contact Us' },
 ];
+
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a"> & { icon: React.ReactElement }
+>(({ className, title, children, icon, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          <div className="flex items-center gap-3">
+             <div className='p-2 bg-accent/10 rounded-md'>{icon}</div>
+             <div>
+                <div className="text-sm font-medium leading-none">{title}</div>
+                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                  {children}
+                </p>
+             </div>
+          </div>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  )
+})
+ListItem.displayName = "ListItem"
+
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -78,40 +147,51 @@ export default function Header() {
             className="h-full w-auto object-contain"
           />
         </Link>
+        
+        <div className='absolute left-1/2 -translate-x-1/2 hidden md:block'>
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                  <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                    <Link href="/#home">Home</Link>
+                  </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger>Our Activities</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                    {activityComponents.map((component) => (
+                      <ListItem
+                        key={component.title}
+                        title={component.title}
+                        href={component.href}
+                        icon={component.icon}
+                      >
+                        {component.description}
+                      </ListItem>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                  <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                    <Link href="/#mission">Our Mission</Link>
+                  </NavigationMenuLink>
+              </NavigationMenuItem>
+               <NavigationMenuItem>
+                  <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                    <Link href="/#team">Our Team</Link>
+                  </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                  <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                    <Link href="/#contact">Contact Us</Link>
+                  </NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
 
-        <nav className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) =>
-            link.isDropdown && link.items ? (
-              <DropdownMenu key={link.label}>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    className="relative font-medium text-foreground/80 transition-colors hover:text-primary group hover:bg-transparent px-0"
-                  >
-                    {link.label}
-                    <span className="absolute bottom-0 left-0 h-0.5 w-full scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  {link.items.map((item) => (
-                    <DropdownMenuItem key={item.href} asChild>
-                      <Link href={item.href}>{item.label}</Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link
-                key={link.href}
-                href={link.href!}
-                className="relative font-medium text-foreground/80 transition-colors hover:text-primary group"
-              >
-                {link.label}
-                <span className="absolute bottom-0 left-0 h-0.5 w-full scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100" />
-              </Link>
-            )
-          )}
-        </nav>
 
         <div className="hidden md:flex items-center gap-2">
           {user ? (
