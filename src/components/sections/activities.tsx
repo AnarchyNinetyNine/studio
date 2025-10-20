@@ -69,7 +69,7 @@ export default function ActivitiesSection() {
                         src={image.imageUrl}
                         alt={image.description}
                         width={600}
-                        height={400}
+                        height={350}
                         className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-110"
                         data-ai-hint={image.imageHint}
                       />
