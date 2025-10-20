@@ -18,7 +18,7 @@ const teamMembers = [
   {
     id: 'team-member-2',
     name: 'Prof. Khalid EL MAKKAOUI',
-    role: 'Blockchain',
+    role: 'Blockchain and Cybersecurity',
     university: 'Mohamed Premier University',
   },
 ];
