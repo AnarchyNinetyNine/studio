@@ -34,6 +34,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'i1.rgstatic.net',
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
 };

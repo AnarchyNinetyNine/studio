@@ -13,7 +13,7 @@ const teamMembers = [
     name: 'Ibrahim OUAHBI',
     role: 'Machine Learning Professor',
     university: 'Mohamed Premier University',
-    imageUrl: 'https://sl.bing.net/b6JHNquASk0'
+    imageUrl: 'https://i1.rgstatic.net/ii/profile.image/278473298989057-1443404616076_Q512/Ibrahim-Ouahbi.jpg'
   },
   {
     id: 'team-member-2',
