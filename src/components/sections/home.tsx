@@ -13,18 +13,21 @@ const stats = [
     value: 1,
     postfix: '+',
     label: 'Year of Innovation',
+    href: null,
   },
   {
     icon: <Book className="h-8 w-8 text-accent" />,
-    value: 5,
+    value: 24,
     postfix: '+',
     label: 'Research Papers',
+    href: '/research-papers',
   },
   {
     icon: <Users className="h-8 w-8 text-accent" />,
     value: 150,
     postfix: '+',
     label: 'Professionals Trained',
+    href: null,
   },
 ];
 
@@ -74,20 +77,35 @@ export default function HomeSection() {
       <div className="absolute bottom-0 left-0 right-0 z-10 p-4">
         <div className="container mx-auto">
           <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-3 rounded-lg bg-black/20 backdrop-blur-md p-6">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex flex-col items-center justify-center text-primary-foreground"
-              >
-                {stat.icon}
-                <p className="mt-2 text-3xl font-bold">
-                   <Counter target={stat.value} postfix={stat.postfix} />
-                </p>
-                <p className="text-sm uppercase tracking-wider text-primary-foreground/80">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+            {stats.map((stat) => {
+              const StatContent = (
+                 <div
+                  key={stat.label}
+                  className={cn(
+                    "flex flex-col items-center justify-center text-primary-foreground",
+                    stat.href && "transition-transform duration-300 group-hover:scale-105"
+                    )}
+                >
+                  {stat.icon}
+                  <p className="mt-2 text-3xl font-bold">
+                     <Counter target={stat.value} postfix={stat.postfix} />
+                  </p>
+                  <p className="text-sm uppercase tracking-wider text-primary-foreground/80">
+                    {stat.label}
+                  </p>
+                </div>
+              );
+
+              if (stat.href) {
+                return (
+                  <Link href={stat.href} key={stat.label} className="group rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
+                    {StatContent}
+                  </Link>
+                )
+              }
+              
+              return StatContent;
+            })}
           </div>
         </div>
       </div>
