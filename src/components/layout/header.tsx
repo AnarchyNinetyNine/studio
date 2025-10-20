@@ -1,17 +1,18 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu } from 'lucide-react';
+import { Menu, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import {
   Accordion,
@@ -19,6 +20,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { AuthContext } from '@/context/auth-context';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 const navLinks = [
   { href: '/#home', label: 'Home' },
@@ -38,6 +41,7 @@ const navLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, signOut } = useContext(AuthContext);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -107,12 +111,40 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-2">
-          <Button asChild variant="outline">
-            <Link href="/sign-in">Sign In</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/sign-up">Sign Up</Link>
-          </Button>
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                  <Avatar className="h-10 w-10">
+                    <AvatarFallback>{user.fullName.split(' ').map((n) => n[0]).join('')}</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">{user.fullName}</p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                      {user.email}
+                    </p>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={signOut}>
+                  Sign out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <>
+              <Button asChild variant="outline">
+                <Link href="/sign-in">Sign In</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/sign-up">Sign Up</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         <div className="md:hidden">
@@ -180,17 +212,43 @@ export default function Header() {
                     )
                   )}
                 </nav>
-                <div className="mt-8 flex flex-col gap-4">
-                  <Button
-                    asChild
-                    variant="outline"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <Link href="/sign-in">Sign In</Link>
-                  </Button>
-                  <Button asChild onClick={() => setMobileMenuOpen(false)}>
-                    <Link href="/sign-up">Sign Up</Link>
-                  </Button>
+                <div className="mt-auto flex flex-col gap-4">
+                  {user ? (
+                     <div className='border-t pt-4'>
+                       <div className="flex items-center gap-4">
+                          <Avatar className="h-12 w-12">
+                            <AvatarFallback>{user.fullName.split(' ').map((n) => n[0]).join('')}</AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <p className="font-semibold">{user.fullName}</p>
+                            <p className="text-sm text-muted-foreground">{user.email}</p>
+                          </div>
+                       </div>
+                        <Button
+                          variant="outline"
+                          className='w-full mt-4'
+                          onClick={() => {
+                            signOut();
+                            setMobileMenuOpen(false);
+                          }}
+                        >
+                          Sign Out
+                        </Button>
+                     </div>
+                  ) : (
+                    <>
+                      <Button
+                        asChild
+                        variant="outline"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <Link href="/sign-in">Sign In</Link>
+                      </Button>
+                      <Button asChild onClick={() => setMobileMenuOpen(false)}>
+                        <Link href="/sign-up">Sign Up</Link>
+                      </Button>
+                    </>
+                  )}
                 </div>
               </div>
             </SheetContent>

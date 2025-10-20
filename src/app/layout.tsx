@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import BackToTop from '@/components/back-to-top';
 import { cn } from '@/lib/utils';
+import { AuthProvider } from '@/context/auth-context';
 
 export const metadata: Metadata = {
   title:
@@ -31,9 +32,11 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased')}>
-        {children}
-        <Toaster />
-        <BackToTop />
+        <AuthProvider>
+          {children}
+          <Toaster />
+          <BackToTop />
+        </AuthProvider>
       </body>
     </html>
   );
