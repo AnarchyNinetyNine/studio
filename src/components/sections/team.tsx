@@ -40,7 +40,7 @@ export default function TeamSection() {
           {teamMembers.map((member) => (
             <Card
               key={member.name}
-              className="group text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-transparent border-b-4 hover:border-accent"
+              className="group text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border"
             >
               <CardHeader className="items-center">
                 <Avatar className="h-24 w-24 border-4 border-muted group-hover:border-accent transition-colors duration-300">
