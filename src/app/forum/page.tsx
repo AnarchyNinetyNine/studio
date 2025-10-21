@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/select"
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
+import Image from 'next/image';
 
 export default function ForumPage() {
 
@@ -44,20 +45,28 @@ export default function ForumPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-grow">
-        <section className="py-20 lg:py-24 bg-secondary slanted-bottom">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center pb-16">
-              <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-primary">
+        <section className="relative py-20 lg:py-24 bg-secondary slanted-bottom">
+           <Image
+              src="https://itreseller.com.pl/wp-content/uploads/2022/12/Dell-Technologies-Forum.jpg"
+              alt="Forum header"
+              fill
+              className="object-cover"
+              data-ai-hint="forum event"
+            />
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="relative container mx-auto px-4 md:px-6">
+            <div className="text-center text-white pb-16">
+              <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-white">
                 Community Forum
               </h1>
-              <p className="mt-4 max-w-2xl mx-auto text-lg text-secondary-foreground/80">
+              <p className="mt-4 max-w-2xl mx-auto text-lg text-white/80">
                 Explore discussions, ask questions, and share your expertise with the community.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="py-12 md:py-16">
+        <section className="py-12 md:py-16 bg-secondary">
             <div className='container mx-auto px-4 md:px-6'>
 
                 {/* Filters */}
